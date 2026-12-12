@@ -105,6 +105,7 @@ def test_slider_values_stay_in_the_editors_range() -> None:
 
 
 def test_a_theme_must_be_one_the_dashboard_knows() -> None:
+    assert validate_branding({"theme": "bk"}) == {"theme": "bk"}
     with pytest.raises(BrandingInvalid, match="theme must be one of"):
         validate_branding({"theme": "neon"})
 

@@ -394,7 +394,7 @@ test("tenant: the theme menu offers no illustrations choice; the organization de
   await expect(page.locator("html")).toHaveAttribute("data-illustrations", "hide");
   await page.getByRole("button", { name: "Theme", exact: true }).click();
   const menu = page.getByRole("menu");
-  await expect(menu.getByRole("menuitem")).toHaveText([/Light Mode/, /Dark Mode/, /System/, /Default Theme/]);
+  await expect(menu.getByRole("menuitem")).toHaveText([/Light Mode/, /Dark Mode/, /BK Mode/, /System/, /Default Theme/]);
   await expect(menu.getByText("Card Illustrations")).toHaveCount(0);
   await page.keyboard.press("Escape");
   await expectCleanHarness(api);

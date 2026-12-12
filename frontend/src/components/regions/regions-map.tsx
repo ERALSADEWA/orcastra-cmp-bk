@@ -231,7 +231,9 @@ function BasemapLayer({ basemap, onFallback }: BasemapLayerProps) {
   }
 
   const url =
-    resolvedTheme === "dark" && basemap.darkUrl !== null ? basemap.darkUrl : basemap.url;
+    (resolvedTheme === "dark" || resolvedTheme === "bk") && basemap.darkUrl !== null
+      ? basemap.darkUrl
+      : basemap.url;
 
   return (
     <TileLayer

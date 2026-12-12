@@ -1,4 +1,4 @@
-"""User preferences: each user's theme (light, dark or system) and byte units (decimal or binary),
+"""User preferences: each user's theme (light, dark, bk or system) and byte units (decimal or binary),
 and the branding editor's image proxy.
 
 Branding is not per user. It belongs to an organization, its provider or the deployment
@@ -142,7 +142,7 @@ def get_default_settings() -> Dict[str, Any]:
     }
 
 
-THEMES = ("light", "dark", "system")
+THEMES = ("light", "dark", "bk", "system")
 BYTE_UNIT_SYSTEMS = ("decimal", "binary")
 # An account that never chose reads binary, as LXD, the lxc command and free -h count. Only the
 # console's reading changes: a caller that sends no X-Byte-Units header still reads decimal
@@ -239,7 +239,7 @@ async def get_user_preferences(
     response_model=Dict[str, Any],
     summary="Set or clear the user's theme or byte units",
     description=(
-        "Stores the authenticated user's theme (light, dark or system) and byte units (decimal or binary). "
+        "Stores the authenticated user's theme (light, dark, bk or system) and byte units (decimal or binary). "
         "Send either or both; null clears a choice. Branding is per organization."
     ),
 )

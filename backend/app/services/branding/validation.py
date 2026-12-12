@@ -29,7 +29,7 @@ BACKGROUND_BYTES = 2 * 1024 * 1024
 
 LOGO_TYPES = ("image/png", "image/jpeg", "image/webp", "image/svg+xml")
 FAVICON_TYPES = ("image/png", "image/svg+xml", "image/x-icon", "image/vnd.microsoft.icon")
-THEMES = ("light", "dark", "system")
+THEMES = ("light", "dark", "bk", "system")
 # Whether cards show their illustration (frontend components/illustrations). Absent means the
 # frontend default, hide: shown only once someone chooses show.
 ILLUSTRATIONS = ("show", "hide")

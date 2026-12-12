@@ -66,8 +66,21 @@ const themeInitScript = `
       resolved = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }
     var root = document.documentElement;
-    root.classList.remove('light', 'dark');
-    root.classList.add(resolved);
+    root.classList.remove('light', 'dark', 'bk');
+    if (resolved === 'bk') {
+      root.classList.add('dark', 'bk');
+      if (!document.getElementById('orcastra-bk-theme')) {
+        var bkLink = document.createElement('link');
+        bkLink.id = 'orcastra-bk-theme';
+        bkLink.rel = 'stylesheet';
+        bkLink.href = '/themes/bk-mode.css';
+        document.head.appendChild(bkLink);
+      }
+    } else if (resolved === 'light' || resolved === 'dark') {
+      root.classList.add(resolved);
+    } else {
+      root.classList.add(window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    }
   } catch(e) {}
 })();
 `;
@@ -160,6 +173,7 @@ export default async function RootLayout({
   // browser blocks the two inline scripts below once script-src is enforced.
   const nonce = requestHeaders.get("x-nonce") ?? undefined;
   const sidebarCollapsed = cookieStore.get("orcastra-sidebar-collapsed")?.value === "true";
+  const initialThemeIsBk = cookieStore.get("orcastra-theme")?.value === "bk";
   // The task panel's open state and height, for the same first-byte reason.
   const initialDock = parseDockCookie(cookieStore.get(DOCK_COOKIE)?.value);
   // The sidebar colour has to be right in the first byte too. The pre-paint script can set the
@@ -188,6 +202,7 @@ export default async function RootLayout({
         <script nonce={nonce} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         {/* Prevent personalization flash: apply CSS custom properties before paint */}
         <script nonce={nonce} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: personalizationInitScript }} />
+        {initialThemeIsBk && <link id="orcastra-bk-theme" rel="stylesheet" href="/themes/bk-mode.css" />}
         {/* The favicon links come from generateMetadata above; do not write them here too. */}
       </head>
       <body

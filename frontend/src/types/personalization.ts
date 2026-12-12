@@ -95,7 +95,7 @@ export const SIDEBAR_BG_PRESETS: ColorPreset[] = [
   { name: "True Black", value: "#000000" },
 ];
 
-export type ThemePreference = "dark" | "light" | "system";
+export type ThemePreference = "dark" | "light" | "bk" | "system";
 
 /** Whether cards show their illustration (components/illustrations). */
 export type IllustrationPreference = "show" | "hide";

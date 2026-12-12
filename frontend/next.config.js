@@ -23,6 +23,7 @@ const UNMATCHED_BY_MIDDLEWARE = [
   '/_next/image/:path*',
   '/geo/:path*',
   '/spice-html5/:path*',
+  '/themes/:path*',
   '/:file([^/]+\\.(?:ico|png|jpg|svg|webp|json))',
 ];
 

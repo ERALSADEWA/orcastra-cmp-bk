@@ -4,7 +4,8 @@ import * as React from "react";
 import { usePersonalization } from "./personalization-provider";
 import type { ThemePreference } from "@/types/personalization";
 
-type Theme = "dark" | "light" | "system";
+type Theme = ThemePreference;
+type ResolvedTheme = "dark" | "light" | "bk";
 
 type ThemeProviderProps = {
   children: React.ReactNode;
@@ -13,7 +14,7 @@ type ThemeProviderProps = {
 type ThemeProviderState = {
   theme: Theme;
   setTheme: (theme: Theme) => void;
-  resolvedTheme: "dark" | "light"; // the applied theme, "system" resolved
+  resolvedTheme: ResolvedTheme; // the applied theme, "system" resolved
 };
 
 const initialState: ThemeProviderState = {
@@ -25,6 +26,25 @@ const initialState: ThemeProviderState = {
 };
 
 const ThemeProviderContext = React.createContext<ThemeProviderState>(initialState);
+
+const BK_THEME_LINK_ID = "orcastra-bk-theme";
+const BK_THEME_HREF = "/themes/bk-mode.css";
+
+// Lazy-load BK Mode CSS only when BK Mode is active so other themes pay zero network/CSS cost.
+function syncBkThemeStylesheet(active: boolean) {
+  if (typeof document === "undefined") return;
+  const existing = document.getElementById(BK_THEME_LINK_ID);
+  if (active) {
+    if (existing) return;
+    const link = document.createElement("link");
+    link.id = BK_THEME_LINK_ID;
+    link.rel = "stylesheet";
+    link.href = BK_THEME_HREF;
+    document.head.appendChild(link);
+  } else {
+    existing?.remove();
+  }
+}
 
 function getSystemTheme(): "dark" | "light" {
   if (typeof window === "undefined") return "dark";
@@ -45,7 +65,7 @@ function setThemeCookie(theme: Theme) {
  */
 export function ThemeProvider({ children }: ThemeProviderProps) {
   const { settings, updateTheme, isLoading } = usePersonalization();
-  const [resolvedTheme, setResolvedTheme] = React.useState<"dark" | "light">(() => getSystemTheme());
+  const [resolvedTheme, setResolvedTheme] = React.useState<ResolvedTheme>(() => getSystemTheme());
 
   const theme: Theme = settings.theme || "system";
 
@@ -53,9 +73,15 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
   React.useEffect(() => {
     const root = window.document.documentElement;
     
-    const applyTheme = (newTheme: "dark" | "light") => {
-      root.classList.remove("light", "dark");
-      root.classList.add(newTheme);
+    const applyTheme = (newTheme: ResolvedTheme) => {
+      syncBkThemeStylesheet(newTheme === "bk");
+      root.classList.remove("light", "dark", "bk");
+      if (newTheme === "bk") {
+        // Keep .dark active so Tailwind dark: utilities apply underneath BK Mode overrides.
+        root.classList.add("dark", "bk");
+      } else {
+        root.classList.add(newTheme);
+      }
       setResolvedTheme(newTheme);
     };
 

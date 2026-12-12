@@ -5,6 +5,7 @@ import {
   Settings,
   Sun,
   Moon,
+  Palette,
   Monitor,
   Building2,
   Bug,
@@ -27,7 +28,8 @@ import { linkIntentProps } from "@/components/navigation/route-intent";
 import { useLayout } from "../layout-provider";
 import { COMMUNITY_URL, buildBugReportUrl, describeEnvironment } from "./support-links";
 import type { NavRenderContext } from "./types";
-type Theme = "light" | "dark" | "system";
+import type { ThemePreference } from "@/types/personalization";
+type Theme = ThemePreference;
 interface SidebarFooterProps {
   collapsed: boolean;
   settingsActive: boolean;
@@ -50,6 +52,7 @@ const NEW_TAB_HINT = "opens in a new tab";
 function ThemeIcon({ theme }: { theme: Theme }) {
   if (theme === "light") return <Sun className="h-5 w-5" />;
   if (theme === "dark") return <Moon className="h-5 w-5" />;
+  if (theme === "bk") return <Palette className="h-5 w-5" />;
   return <Monitor className="h-5 w-5" />;
 }
 // No NavItemSpinner, no NavRailIcon and no linkIntentProps on either of these. The first two
@@ -142,6 +145,11 @@ export function SidebarFooter({
         <Moon className="mr-2 h-4 w-4" />
         Dark Mode
         {chosen("dark") && <span className="ml-auto">✓</span>}
+      </DropdownMenuItem>
+      <DropdownMenuItem onClick={() => setTheme("bk")}>
+        <Palette className="mr-2 h-4 w-4" />
+        BK Mode
+        {chosen("bk") && <span className="ml-auto">✓</span>}
       </DropdownMenuItem>
       <DropdownMenuItem onClick={() => setTheme("system")}>
         <Monitor className="mr-2 h-4 w-4" />

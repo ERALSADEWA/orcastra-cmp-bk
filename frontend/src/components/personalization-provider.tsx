@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useSession } from "next-auth/react";
-import { DEFAULT_PERSONALIZATION, type PersonalizationSettings, type PersonalizationContextType } from "@/types/personalization";
+import { DEFAULT_PERSONALIZATION, type PersonalizationSettings, type PersonalizationContextType, type ThemePreference } from "@/types/personalization";
 import { useSessionHasRole } from "@/hooks/use-access-gate";
 import { hexToHSL } from "@/lib/color";
 import {
@@ -191,7 +191,7 @@ export function usePersonalization() {
 }
 
 /** The logo for the current theme and sidebar colours. */
-export function useCurrentLogo(theme: "light" | "dark" | "system") {
+export function useCurrentLogo(theme: ThemePreference) {
   const { settings } = usePersonalization();
   
   const effectiveTheme = React.useMemo(() => {
