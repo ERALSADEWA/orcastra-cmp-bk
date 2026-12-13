@@ -24,6 +24,7 @@ const UNMATCHED_BY_MIDDLEWARE = [
   '/geo/:path*',
   '/spice-html5/:path*',
   '/themes/:path*',
+  '/profile-placeholder/:path*',
   '/:file([^/]+\\.(?:ico|png|jpg|svg|webp|json))',
 ];
 

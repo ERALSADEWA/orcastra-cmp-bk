@@ -1,8 +1,8 @@
 /* BK Mode lazy-loaded stylesheet (loaded only when BK Mode is selected or active). */
 
 .dark.bk {
-  --table-edge-shadow: hsl(262 50% 3% / 0.72);
-  --background: 263 42% 6%;
+  --table-edge-shadow: hsl(0 0% 0% / 0.78);
+  --background: 0 0% 0%;
   --foreground: 260 40% 98%;
   --card: 262 38% 10.5%;
   --card-foreground: 260 40% 98%;
@@ -26,35 +26,22 @@
 }
 
 .bk body {
-  background-image:
-    radial-gradient(ellipse 65% 32% at 50% 0%, rgba(250, 204, 21, 0.06), transparent 70%),
-    radial-gradient(ellipse 80% 45% at 20% 0%, rgba(124, 58, 237, 0.12), transparent 70%);
+  background-color: #000000 !important;
+  background-image: none !important;
 }
 
 .bk header {
-  background: linear-gradient(180deg, rgba(26, 14, 46, 0.96) 0%, rgba(16, 10, 29, 0.92) 100%) !important;
-  border-bottom-color: rgba(250, 204, 21, 0.24) !important;
+  background: linear-gradient(180deg, rgba(26, 14, 46, 0.8) 0%, rgba(16, 10, 29, 0.78) 100%) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 
 .bk aside[aria-label="Sidebar"],
 .bk aside[aria-label="Sidebar"].sidebar-custom-bg {
-  background: linear-gradient(180deg, #1e0e38 0%, #140926 58%, #1a0b32 100%) !important;
+  background: linear-gradient(180deg, rgba(30, 14, 56, 0.86) 0%, rgba(20, 9, 38, 0.88) 58%, rgba(26, 11, 50, 0.86) 100%) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   color: #f3effc !important;
-  border-right: 1px solid rgba(250, 204, 21, 0.28) !important;
-}
-
-.bk aside[aria-label="Sidebar"] .border-border,
-.bk aside[aria-label="Sidebar"] .border-t,
-.bk aside[aria-label="Sidebar"] .border-b {
-  border-color: rgba(250, 204, 21, 0.16) !important;
-}
-
-.bk aside[aria-label="Sidebar"] .bg-border {
-  background-color: rgba(250, 204, 21, 0.26) !important;
-}
-
-.bk aside[aria-label="Sidebar"] .border-l-2 {
-  border-color: rgba(250, 204, 21, 0.24) !important;
 }
 
 .bk aside[aria-label="Sidebar"] .text-muted-foreground {

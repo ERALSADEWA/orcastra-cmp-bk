@@ -6,7 +6,7 @@
  */
 
 import { useSession } from "next-auth/react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -21,9 +21,23 @@ import { ExternalLink, LogOut, User, Shield, Loader2 } from "lucide-react";
 import { IDP_ACCOUNT_SETTINGS_URL } from "@/lib/identity-provider";
 import { federatedSignOut } from "@/lib/sign-out";
 
+const PROFILE_PLACEHOLDERS = [
+  "/profile-placeholder/fox.png",
+  "/profile-placeholder/kagguru.png",
+  "/profile-placeholder/lumba.png",
+  "/profile-placeholder/owl.png",
+] as const;
+
 export function UserNav() {
   const { data: session, status } = useSession();
   const [isSigningOut, setIsSigningOut] = useState(false);
+  const [placeholderAvatar, setPlaceholderAvatar] = useState<string | undefined>(undefined);
+
+  useEffect(() => {
+    setPlaceholderAvatar(
+      PROFILE_PLACEHOLDERS[Math.floor(Math.random() * PROFILE_PLACEHOLDERS.length)]
+    );
+  }, []);
 
   // A spinner while the session loads; nothing once it is known there is no user.
   if (status === "loading") {
@@ -39,6 +53,7 @@ export function UserNav() {
   }
 
   const user = session.user;
+  const avatarSrc = user.image || placeholderAvatar;
   const initials = user.name
     ? user.name
         .split(" ")
@@ -71,7 +86,7 @@ export function UserNav() {
             <Loader2 className="h-4 w-4 animate-spin" />
           ) : (
             <Avatar className="h-9 w-9">
-              <AvatarImage src={user.image || undefined} alt={user.name || ""} />
+              <AvatarImage src={avatarSrc} alt={user.name || ""} className="object-cover" />
               <AvatarFallback className="bg-primary/10 text-primary font-medium">
                 {initials}
               </AvatarFallback>
@@ -85,7 +100,7 @@ export function UserNav() {
           <div className="flex flex-col space-y-2">
             <div className="flex items-center gap-2">
               <Avatar className="h-10 w-10">
-                <AvatarImage src={user.image || undefined} alt={user.name || ""} />
+                <AvatarImage src={avatarSrc} alt={user.name || ""} className="object-cover" />
                 <AvatarFallback className="bg-primary/10 text-primary font-medium">
                   {initials}
                 </AvatarFallback>

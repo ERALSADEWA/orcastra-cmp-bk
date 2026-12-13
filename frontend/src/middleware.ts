@@ -98,6 +98,6 @@ export const config = {
      * Dotted dynamic page names remain inside auth. Public files live at the root,
      * under geo/*.json, or under spice-html5/. Health probes are exact segments.
      */
-    "/((?!api(?:/|$)|health(?:z)?(?:/|$)|_next/static(?:/|$)|_next/image(?:/|$)|[^/]+\\.(?:ico|png|jpg|svg|webp|json)$|geo/[^/]+\\.json$|spice-html5/|themes/).*)",
+    "/((?!api(?:/|$)|health(?:z)?(?:/|$)|_next/static(?:/|$)|_next/image(?:/|$)|[^/]+\\.(?:ico|png|jpg|svg|webp|json)$|geo/[^/]+\\.json$|spice-html5/|themes/|profile-placeholder/).*)",
   ],
 };
